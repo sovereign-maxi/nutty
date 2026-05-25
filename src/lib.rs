@@ -1,7 +1,8 @@
 // Alice-side BDHKE operations for Cashu eCash, compiled to WASM.
 //
-// No wasm-bindgen — raw extern "C" exports. JS loads .wasm directly via
-// WebAssembly.instantiateStreaming(). No getrandom — JS passes randomness in.
+// Raw extern "C" exports (no wasm-bindgen): JS loads .wasm directly via
+// WebAssembly.instantiateStreaming(). Randomness comes from the JS host
+// rather than getrandom, avoiding the import-bridge dance.
 
 // WASM extern "C" exports take raw pointers by design — callers (JS) are
 // responsible for passing valid pointers and lengths.

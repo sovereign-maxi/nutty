@@ -22,14 +22,14 @@ randomness (`crypto.getRandomValues()`), and hex encoding.
 
 ## Design decisions
 
-- **No `wasm-bindgen`** — raw `extern "C"` keeps the build simple and avoids
+- **No `wasm-bindgen`**: raw `extern "C"` keeps the build simple and avoids
   npm/Node.js dependencies entirely.
-- **No `getrandom`** — the JS host generates all randomness via
+- **No `getrandom`**: the JS host generates all randomness via
   `crypto.getRandomValues()` and passes it in. This avoids the fragile
-  `getrandom` → JS import bridge.
-- **`#![no_std]`** — minimal binary size (~42 KB release). A simple bump
+  `getrandom` to JS import bridge.
+- **`#![no_std]`**: minimal binary size (~42 KB release). A simple bump
   allocator backs `alloc` via `memory.grow`.
-- **`k256` instead of `secp256k1`** — pure Rust, no C compiler needed for
+- **`k256` instead of `secp256k1`**: pure Rust, no C compiler needed for
   WASM. Produces identical SEC1 compressed point outputs on the same curve.
 
 ## Prerequisites
@@ -81,10 +81,6 @@ wasm.dealloc(secretPtr, 32)
 wasm.dealloc(rPtr, 32)
 wasm.dealloc(outPtr, 33)
 ```
-
-See [`cashew_wasm.js`](https://github.com/example/minted/blob/main/assets/js/cashew_wasm.js)
-for a complete JS wrapper with `step1Alice()`, `step3Alice()`, and
-`verifyDleqProof()` convenience functions.
 
 ## Development
 
