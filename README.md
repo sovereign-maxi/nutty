@@ -7,6 +7,8 @@ Built with [`k256`](https://crates.io/crates/k256) (pure Rust, no C
 dependencies) for the `wasm32-unknown-unknown` target. No `wasm-bindgen` — raw
 `extern "C"` exports loaded directly via `WebAssembly.instantiateStreaming()`.
 
+Source: [github.com/sovereign-maxi/nutty](https://github.com/sovereign-maxi/nutty)
+
 ## What it does
 
 | Capability | Spec |
@@ -93,9 +95,9 @@ git config core.hooksPath hooks
 
 ## Companion: Cashew
 
-[Cashew](gitea@pwq45mhk2fzyldzycvmi6alcxj7ku3ht2oo4qkngya52dwcpvm57d7ad.onion:Rylatech/cashew.git)
-implements Bob's half (mint-side) as an Elixir NIF using `secp256k1`. Together
-they form a complete BDHKE implementation split across client and server:
+[Cashew](https://github.com/sovereign-maxi/cashew) implements Bob's half
+(mint-side) as an Elixir NIF using `secp256k1`. Together they form a complete
+BDHKE implementation split across client and server:
 
 | Role | Crate | Runtime |
 |------|-------|---------|
@@ -107,4 +109,4 @@ interchangeable.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
