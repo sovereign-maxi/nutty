@@ -36,7 +36,7 @@ randomness (`crypto.getRandomValues()`), and hex encoding.
 
 ## Prerequisites
 
-- Rust toolchain (stable)
+- Rust toolchain 1.94.1
 - `wasm32-unknown-unknown` target: `rustup target add wasm32-unknown-unknown`
 
 ## Build
